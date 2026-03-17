@@ -1,0 +1,25 @@
+[
+  {
+    "id": "USR-001",
+    "name": {
+      "value": "張小明",
+      "cellStyle": {
+        "fontWeight": "bold",
+        "fontSize": 12,
+        "background": "red"
+      }
+    },
+    "status": {
+      "value": "active"
+    }
+  },
+  {
+    "id": "USR-002",
+    "name": {
+      "value": "李華"
+    },
+    "status": {
+      "value": "pending"
+    }
+  }
+]

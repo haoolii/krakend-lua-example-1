@@ -1,0 +1,30 @@
+{
+  "version": 3,
+  "port": 8080,
+  "endpoints": [
+    {
+      "endpoint": "/test-merge",
+      "method": "GET",
+      "backend": [
+        {
+          "host": ["http://mock-api:80"],
+          "url_pattern": "/api-a",
+          "is_collection": true,
+          "group": "group-a"
+        },
+        {
+          "host": ["http://mock-api:80"],
+          "url_pattern": "/api-b",
+          "is_collection": true,
+          "group": "group-b"
+        }
+      ],
+      "extra_config": {
+        "modifier/lua-proxy": {
+          "sources": ["/etc/krakend/merge.lua"],
+          "post": "on_proxy_export(response:load())"
+        }
+      }
+    }
+  ]
+}
