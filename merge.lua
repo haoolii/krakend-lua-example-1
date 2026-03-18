@@ -24,13 +24,26 @@ function auto_merge_userdata(ua, ub)
 end
 
 function on_proxy_export(response)    
+    print("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
     local data = response:data()
 
     local ok, err = pcall(function()
         local group_a = data:get("group-a")
         local group_b = data:get("group-b")
 
-        if not group_a or not group_b then return end
+        if not group_a then
+            print("group_a errorerror")
+            data:set("status", "error")
+            data:set("error", "group-a timeout or unavailable")    
+            return
+        end
+
+         if not group_b then
+            print("group_B errorerror")
+            data:set("status", "error")
+            data:set("error", "group-B timeout or unavailable")    
+            return
+        end
 
         local list_a = group_a:get("collection")
         local list_b = group_b:get("collection")

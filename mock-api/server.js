@@ -48,6 +48,12 @@ const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
   const data = routes[url];
 
+  if (url === '/api-a') {
+    res.writeHead(500, { 'Content-Type': 'application/json' });
+    res.end();
+    return;
+  }
+
   if (!data) {
     res.writeHead(404, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ error: 'Not Found' }));
