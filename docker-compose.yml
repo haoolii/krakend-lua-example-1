@@ -7,6 +7,10 @@ services:
       - ./nginx.conf:/etc/nginx/conf.d/default.conf
     depends_on:
       - krakend
+    deploy:
+      resources:
+        limits:
+          memory: 256m
     develop:
       watch:
         - action: restart
@@ -16,9 +20,14 @@ services:
     image: krakend:2.9.3
     volumes:
       - ./:/etc/krakend/
-    command: ["run", "-d", "-c", "/etc/krakend/krakend.json"]
+    # command: ["run", "-d", "-c", "/etc/krakend/krakend.json"]
+    command: ["run", "-c", "/etc/krakend/krakend.json"]
     depends_on:
       - mock-api
+    deploy:
+      resources:
+        limits:
+          memory: 512m
     develop:
       watch:
         - action: restart
@@ -28,6 +37,10 @@ services:
 
   mock-api:
     build: ./mock-api
+    deploy:
+      resources:
+        limits:
+          memory: 512m
     develop:
       watch:
         - action: rebuild
