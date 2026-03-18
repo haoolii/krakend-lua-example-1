@@ -78,11 +78,18 @@ function on_proxy_export(response)
                                 local cellStyle = itemInfo:get('cellStyle')
                                 local itemStyle = value:get('cellStyle')
                                 value:set("cellStyle", auto_merge_userdata(itemStyle, cellStyle))
+                                local cellValue = itemInfo:get('value')
+                                local itemValue = value:get('value')
+                                value:set("value", auto_merge_userdata(itemValue, cellValue))
                             end
                         else
                             print("Skip: bItem is nil for key " .. tostring(currentKey))
                         end
                     else
+                        if bItem then
+                            local itemInfo = bItem:get(currentKey)
+                            item:set(currentKey, itemInfo)
+                        end
                         print("Skip: value is not userdata for key " .. tostring(currentKey))
                     end
 
