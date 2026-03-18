@@ -1,8 +1,19 @@
 services:
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - krakend
+    develop:
+      watch:
+        - action: restart
+          path: ./nginx.conf
+
   krakend:
     image: krakend:2.9.3
-    ports:
-      - "8080:8080"
     volumes:
       - ./:/etc/krakend/
     command: ["run", "-d", "-c", "/etc/krakend/krakend.json"]
